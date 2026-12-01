@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBFAF8">
-<meta name="description" content="唐丽君的作品集，收录简历、自主搭建的作品和 AIGC 视频作品。">
+<meta name="description" content="唐丽君的作品集：韩国游戏发行与 AI 工具方向，收录简历、自主搭建的作品和 AIGC 视频作品。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%235A4FF3'/><text x='32' y='46' font-size='38' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'>L</text></svg>">
 <title>唐丽君 · 作品集</title>
 <style>
   :root {
@@ -22,7 +23,7 @@
     --radius: 18px;
     --shadow: 0 6px 24px rgba(31, 36, 48, 0.06);
     --shadow-hover: 0 12px 32px rgba(31, 36, 48, 0.11);
-    --max: 1080px;
+    --max: 1120px;
   }
 
   * { box-sizing: border-box; }
@@ -37,29 +38,22 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
 
-  .notice {
-    background: var(--brand-soft);
-    color: #443BB8;
-    text-align: center;
-    padding: 10px 20px;
-    font-size: 13px;
-    letter-spacing: .2px;
-  }
-
+  /* ---------- 常驻导航 ---------- */
   .nav {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(251, 250, 248, .92);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    z-index: 30;
+    background: rgba(251, 250, 248, .88);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 14px 28px;
+    padding: 15px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -67,12 +61,13 @@
   }
   .brand-mark {
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     letter-spacing: .5px;
     display: flex;
     align-items: center;
     gap: 9px;
     white-space: nowrap;
+    cursor: pointer;
   }
   .brand-dot {
     width: 10px; height: 10px;
@@ -81,18 +76,29 @@
     display: inline-block;
     flex: none;
   }
-  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--ink-soft); }
-  .nav-links a { transition: color .2s; white-space: nowrap; }
+  .nav-links { display: flex; gap: 8px; font-size: 14px; color: var(--ink-soft); align-items: center; flex-wrap: wrap; }
+  .nav-links a {
+    padding: 6px 15px;
+    border-radius: 999px;
+    transition: color .2s, background .2s;
+    white-space: nowrap;
+  }
   .nav-links a:hover { color: var(--brand); }
-  .nav-links a.active { color: var(--brand); font-weight: 600; }
+  .nav-links a.active { color: #fff; background: var(--brand); font-weight: 600; }
 
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
-  .hero {
-    padding: 92px 0 76px;
+  /* ---------- 视图切换 ---------- */
+  .view { display: none; }
+  .view.active { display: block; animation: viewIn .5s ease both; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- 首页 ---------- */
+  .home-hero {
+    padding: 84px 0 40px;
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    gap: 48px;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 40px;
     align-items: center;
   }
   .eyebrow {
@@ -104,40 +110,58 @@
     background: var(--brand-soft);
     padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 22px;
+    margin-bottom: 26px;
   }
-  .hero h1 {
-    font-size: clamp(34px, 5vw, 54px);
-    line-height: 1.25;
-    margin: 0 0 20px;
-    letter-spacing: -.5px;
+  .home-name {
+    font-size: clamp(60px, 10vw, 118px);
+    line-height: 1.02;
+    margin: 0 0 22px;
+    letter-spacing: -3px;
+    font-weight: 800;
   }
-  .hero h1 .accent { color: var(--brand); }
-  .hero-lead {
-    font-size: 16px;
+  .home-name .accent { color: var(--brand); }
+  .home-role {
+    font-size: clamp(17px, 2vw, 22px);
+    color: var(--ink);
+    font-weight: 600;
+    margin: 0 0 10px;
+    line-height: 1.55;
+  }
+  .home-lead {
+    font-size: 15px;
     color: var(--ink-soft);
-    max-width: 540px;
-    margin: 0 0 30px;
+    max-width: 560px;
+    margin: 0 0 26px;
+  }
+  .id-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+  .id-tag {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 5px 13px;
+    border-radius: 999px;
   }
   .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 22px;
+    padding: 12px 24px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
-    transition: transform .2s, box-shadow .2s;
+    transition: transform .2s, box-shadow .2s, background .2s;
   }
   .btn:hover { transform: translateY(-2px); }
   .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(90, 79, 243, .24); }
   .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 
+  /* 首屏装饰（有机色块 + 玻璃卡片），全站仅此一处 */
   .hero-art {
     position: relative;
     aspect-ratio: 1 / 1;
-    min-height: 260px;
+    min-height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,79 +171,117 @@
     border-radius: 42% 58% 62% 38% / 46% 42% 58% 54%;
     filter: blur(2px);
   }
-  .blob-a { width: 82%; height: 82%; background: linear-gradient(140deg, #DCD8FF, #C9C2FF); top: 4%; left: 6%; }
-  .blob-b { width: 54%; height: 54%; background: linear-gradient(140deg, #FFD9CC, #FFC2AD); bottom: 3%; right: 2%; }
+  .blob-a { width: 84%; height: 84%; background: linear-gradient(140deg, #DCD8FF, #C9C2FF); top: 3%; left: 5%; }
+  .blob-b { width: 56%; height: 56%; background: linear-gradient(140deg, #FFD9CC, #FFC2AD); bottom: 2%; right: 1%; }
   .art-card {
     position: relative;
     z-index: 2;
-    background: rgba(255,255,255,.92);
+    background: rgba(255,255,255,.82);
     border: 1px solid rgba(255,255,255,.9);
     border-radius: 20px;
-    padding: 26px 28px;
+    padding: 30px 32px;
     box-shadow: 0 18px 46px rgba(60, 52, 140, .18);
-    width: 78%;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 80%;
   }
-  .art-card .art-label { font-size: 12px; color: var(--ink-faint); letter-spacing: 1px; text-transform: uppercase; }
-  .art-card .art-title { font-size: 19px; font-weight: 700; margin: 8px 0 10px; }
-  .art-card .art-desc { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
-  .art-chips { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-  .art-chip { font-size: 12px; background: var(--bg); border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
-  .art-chip:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .art-card .art-pinyin { font-size: 12px; color: var(--ink-faint); letter-spacing: 3px; text-transform: uppercase; }
+  .art-card .art-title { font-size: 21px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -.3px; }
+  .art-card .art-desc { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 18px; }
+  .art-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .art-chip { font-size: 11.5px; background: var(--bg); border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; color: var(--ink-soft); }
 
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 34px; }
-  .sec-index {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--accent);
-    font-weight: 700;
-    text-transform: uppercase;
+  /* 能力指标 */
+  .stat-band {
+    padding: 30px 0 46px;
+    border-top: 1px solid var(--line);
   }
-  .sec-head h2 {
-    font-size: clamp(25px, 3vw, 34px);
-    margin: 8px 0 12px;
-    letter-spacing: -.3px;
-  }
-  .sec-desc {
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    max-width: 700px;
-    margin: 0;
-  }
-
-  .ph {
-    background: #F6F5F2;
-    border-left: 3px solid var(--brand);
-    border-radius: 0 10px 10px 0;
-    padding: 14px 18px;
-    color: var(--ink-soft);
-    font-size: 14px;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
+  .band-label { font-size: 12px; letter-spacing: 2px; color: var(--ink-faint); text-transform: uppercase; margin: 0 0 22px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { padding: 6px 26px; border-left: 1px solid var(--line); display: block; transition: opacity .2s; }
+  .stat:first-child { padding-left: 0; border-left: none; }
+  .stat:hover .stat-num { color: var(--accent); }
+  .stat:hover .stat-label { color: var(--ink); }
+  .stat-arrow { font-size: 13px; color: var(--brand); margin-left: 5px; font-weight: 600; }
+  .band-hint { float: right; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ink-faint); }
+  .stat-num {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
     color: var(--brand);
-    background: var(--brand-soft);
-    padding: 2px 9px;
-    border-radius: 999px;
-    margin-right: 8px;
-    vertical-align: 1px;
+    display: block;
   }
-  .fact { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 10px; }
-  .fact:last-child { margin-bottom: 0; }
-  .fact strong { color: var(--ink); font-weight: 600; }
+  .stat-num .unit { font-size: .45em; font-weight: 700; margin-left: 3px; letter-spacing: 0; }
+  .stat-label { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; line-height: 1.55; }
 
-  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
-  .about-main { font-size: 16px; color: var(--ink); }
-  .about-cards { display: grid; gap: 14px; }
-  .mini-card {
-    background: var(--surface);
+  /* 作品预览 */
+  .preview-band { padding: 8px 0 46px; }
+  .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .preview-card {
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
   }
-  .mini-card .mini-label { font-size: 12px; color: var(--ink-faint); margin-bottom: 4px; }
+  .preview-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+  .preview-media { aspect-ratio: 16 / 10; overflow: hidden; position: relative; }
+  .preview-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .preview-media.cover-video {
+    background: linear-gradient(140deg, #2A2748, #4A3E86);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .preview-media.cover-video .pv-play {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .preview-media.cover-video .pv-play::before {
+    content: ''; width: 0; height: 0;
+    border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+    margin-left: 4px;
+  }
+  .preview-body { padding: 14px 18px 18px; }
+  .preview-kicker { font-size: 11.5px; color: var(--accent); font-weight: 700; letter-spacing: .5px; }
+  .preview-title { font-size: 15px; font-weight: 700; margin: 4px 0 3px; }
+  .preview-sub { font-size: 12.5px; color: var(--ink-faint); margin: 0; }
+
+  /* 首屏底部联系一行 */
+  .home-contact {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 60px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .home-contact strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  .home-contact .hc-item { white-space: nowrap; }
+  .home-contact .hc-sep { color: var(--line); }
+  .home-contact .hc-more { margin-left: auto; color: var(--brand); font-weight: 600; }
+
+  /* ---------- 分视图通用 ---------- */
+  .view-inner { padding: 66px 0 90px; min-height: 60vh; }
+  .view-kicker { font-size: 12px; letter-spacing: 2px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin: 0 0 14px; }
+  .view-title { font-size: clamp(38px, 6vw, 66px); line-height: 1.1; letter-spacing: -2px; margin: 0 0 18px; font-weight: 800; }
+  .view-title .accent { color: var(--brand); }
+  .view-lead { font-size: 16px; color: var(--ink-soft); max-width: 720px; margin: 0 0 44px; }
+  .back-home { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-faint); margin-bottom: 24px; transition: color .2s; }
+  .back-home:hover { color: var(--brand); }
+
+  .sub-head { font-size: 13px; letter-spacing: 1.5px; color: var(--ink-faint); text-transform: uppercase; font-weight: 700; margin: 46px 0 20px; }
+
+  /* 关于与简历 */
+  .about-main { font-size: 16px; color: var(--ink); max-width: 780px; }
+  .about-main p { margin: 0 0 16px; }
+  .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+  .mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .mini-card .mini-label { font-size: 12px; color: var(--ink-faint); margin-bottom: 6px; }
   .mini-card .mini-text { font-size: 14px; color: var(--ink-soft); margin: 0; }
 
   .resume-list { display: grid; gap: 16px; }
@@ -227,242 +289,289 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 22px 24px;
+    padding: 24px 26px;
     display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 24px;
+    grid-template-columns: 180px 1fr;
+    gap: 26px;
     align-items: start;
   }
-  .resume-key { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+  .resume-key { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
   .resume-key .num {
-    width: 26px; height: 26px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex: none;
+    width: 28px; height: 28px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; flex: none;
   }
-  .resume-title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  .resume-title { font-size: 15.5px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
   .resume-sub { font-size: 13px; color: var(--ink-faint); margin: 0 0 12px; }
+  .fact { font-size: 14px; color: var(--ink-soft); margin: 0 0 10px; }
+  .fact:last-child { margin-bottom: 0; }
+  .fact strong { color: var(--ink); font-weight: 600; }
 
-  .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  /* 自主作品 */
   .work-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
-    transition: transform .25s, box-shadow .25s;
+    margin-bottom: 26px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
   }
-  .work-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
-  .work-thumb {
-    aspect-ratio: 16 / 10;
-    min-height: 150px;
-    background: linear-gradient(135deg, #EFEDFF, #E4E0FF);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #A9A2E8;
-    font-size: 13px;
-    position: relative;
-  }
-  .work-card:nth-child(2) .work-thumb { background: linear-gradient(135deg, #FFF0E9, #FFE2D5); color: #E9A88E; }
-  .work-card:nth-child(3) .work-thumb { background: linear-gradient(135deg, #E9F6F2, #D8EFE7); color: #7FBFA9; }
-  .work-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-  a.work-thumb { display: block; }
-  .work-intro {
-    font-size: 13px;
-    color: var(--ink-soft);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 13px;
-    margin: 0 0 10px;
-  }
-  .work-link-row { margin-top: 12px; }
-  .work-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--brand); transition: opacity .2s; }
-  .work-link:hover { opacity: .72; }
-  .work-body { padding: 18px 20px 22px; }
-  .work-body h3 { font-size: 16px; margin: 0 0 8px; }
-  .work-body p { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 14px; }
-  .tag-row { display: flex; gap: 7px; flex-wrap: wrap; }
-  .tag { font-size: 11.5px; color: var(--ink-faint); background: var(--bg); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
+  .work-thumb { display: block; min-height: 300px; background: linear-gradient(135deg, #EFEDFF, #E4E0FF); position: relative; }
+  .work-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; position: absolute; inset: 0; }
+  .work-body { padding: 30px 34px; }
+  .work-body h3 { font-size: clamp(21px, 2.4vw, 27px); margin: 0 0 14px; letter-spacing: -.4px; }
+  .work-body .work-intro { font-size: 14px; color: var(--ink-soft); margin: 0 0 18px; }
+  .work-why { font-size: 13.5px; color: var(--ink); background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 0 0 20px; line-height: 1.7; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tag { font-size: 11.5px; color: var(--ink-faint); background: var(--bg); border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px; }
+  .work-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: #fff; background: var(--brand); padding: 10px 20px; border-radius: 999px; transition: transform .2s, box-shadow .2s; }
+  .work-link:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(90, 79, 243, .28); }
 
-  .video-intro {
+  /* AIGC 视频 */
+  .method {
     background: linear-gradient(135deg, #F1EFFF, #FFF3EE);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-bottom: 34px;
+    padding: 26px 30px;
+    margin-bottom: 44px;
   }
-  .video-intro h3 { font-size: 15px; margin: 0 0 10px; }
-  .video-intro p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .method p { font-size: 14px; color: var(--ink-soft); margin: 0 0 16px; }
+  .method-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .method-chip { font-size: 12px; color: var(--brand); background: var(--surface); border: 1px solid var(--brand-soft); padding: 5px 13px; border-radius: 999px; font-weight: 600; }
 
-  .vgroup { margin-bottom: 36px; }
-  .vgroup:last-of-type { margin-bottom: 0; }
-  .vgroup-head { margin-bottom: 16px; }
-  .vgroup-head .gname { font-size: 18px; font-weight: 700; margin: 0 0 5px; }
-  .vgroup-head .gname .gcount {
-    font-size: 12px; font-weight: 600; color: var(--brand);
-    background: var(--brand-soft); padding: 2px 10px; border-radius: 999px;
-    margin-left: 9px; vertical-align: 2px;
-  }
-  .vgroup-head .gdesc { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
-
+  .vgroup { margin-bottom: 40px; }
+  .vgroup-head { margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; }
+  .vgroup-head .gname { font-size: 20px; font-weight: 700; margin: 0; }
+  .vgroup-head .gcount { font-size: 12px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 2px 11px; border-radius: 999px; }
   .vgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .vcard {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .vcard video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #1F1D30;
-    object-fit: contain;
-  }
+  .vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .vcard video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1F1D30; object-fit: contain; }
   .vcard .vmeta { padding: 13px 16px 16px; }
   .vcard .vtitle { font-size: 14px; font-weight: 600; margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+  .vcover {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px;
+    width: 100%; aspect-ratio: 16 / 9; border: 0; cursor: pointer;
+    background-color: #1F1D30; background-size: cover; background-position: center center;
+    color: #fff; font: inherit; overflow: hidden; transition: filter .3s;
+  }
+  .vcover::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(24,21,40,.28) 0%, rgba(24,21,40,.35) 45%, rgba(24,21,40,.82) 100%); }
+  .vcover:hover { filter: brightness(1.1); }
+  .vcover .vcover-dur { position: absolute; top: 12px; right: 12px; z-index: 2;
+    background: rgba(15,13,28,.72); border: 1px solid rgba(255,255,255,.25);
+    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .vcover .play {
+    position: relative; z-index: 2;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.55);
+    display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s;
+  }
+  .vcover:hover .play { transform: scale(1.08); background: var(--brand); }
+  .vcover .play::before { content: ''; width: 0; height: 0; border-left: 17px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 5px; }
+  .vcover .vcover-title { position: relative; z-index: 2; font-size: 14px; font-weight: 600; padding: 0 16px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .vcover .vcover-hint { position: relative; z-index: 2; font-size: 12px; opacity: .8; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  .vcard video { cursor: pointer; }
 
+  /* 联系 */
   .contact-box {
     background: linear-gradient(135deg, #F1EFFF, #FFF3EE);
     border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 40px 42px;
-    text-align: center;
+    border-radius: 24px;
+    padding: 56px 48px;
   }
-  .contact-box h2 { font-size: 26px; margin: 0 0 12px; }
-  .contact-box p { font-size: 14.5px; color: var(--ink-soft); max-width: 560px; margin: 0 auto 22px; }
-  .contact-slots { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .contact-box h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 14px; letter-spacing: -1px; }
+  .contact-box > p { font-size: 15px; color: var(--ink-soft); max-width: 560px; margin: 0 0 30px; }
+  .contact-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 720px; }
   .contact-slot {
-    background: rgba(255,255,255,.8);
+    background: rgba(255,255,255,.82);
     border: 1px solid rgba(255,255,255,.9);
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-size: 13px;
+    border-radius: 14px;
+    padding: 16px 22px;
+    font-size: 14px;
     color: var(--ink-soft);
     overflow-wrap: anywhere;
   }
-  .contact-slot strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  .contact-slot .cs-label { display: block; font-size: 12px; color: var(--ink-faint); margin-bottom: 4px; }
+  .contact-slot strong { color: var(--ink); font-weight: 600; font-size: 15px; }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 26px 0 34px;
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--ink-faint);
-  }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 34px; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-faint); }
+  .foot-actions { display: flex; align-items: center; gap: 20px; }
+  .foot-actions a:hover { color: var(--brand); }
+  .foot-top { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; color: var(--ink-faint); cursor: pointer; transition: color .2s; }
+  .foot-top:hover { color: var(--brand); }
 
-  .reveal { transition: opacity .6s ease, transform .6s ease; }
-  .js .reveal { opacity: 0; transform: translateY(16px); }
-  .js .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 60px 0 48px; }
-    .hero-art { max-width: 340px; margin: 0 auto; order: -1; }
-    .about-grid { grid-template-columns: 1fr; }
-    .card-grid, .vgrid { grid-template-columns: repeat(2, 1fr); }
-    .resume-row { grid-template-columns: 1fr; gap: 10px; }
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .home-hero { grid-template-columns: 1fr; padding: 54px 0 30px; gap: 20px; }
+    .hero-art { max-width: 320px; margin: 0 auto; order: -1; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); gap: 22px 0; }
+    .stat:nth-child(3) { padding-left: 0; border-left: none; }
+    .preview-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-card { grid-template-columns: 1fr; }
+    .work-thumb { min-height: 220px; }
+    .about-cards { grid-template-columns: 1fr; }
+    .resume-row { grid-template-columns: 1fr; gap: 12px; }
     .nav-inner { flex-wrap: wrap; }
-    .nav-links {
-      width: 100%;
-      gap: 20px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
+    .nav-links { width: 100%; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
     .nav-links::-webkit-scrollbar { display: none; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 20px; }
     .nav-inner { padding: 12px 20px; }
-    .card-grid, .vgrid { grid-template-columns: 1fr; }
-    .contact-box { padding: 30px 22px; }
-    section { padding: 48px 0; }
+    .home-name { letter-spacing: -2px; }
+    .preview-grid, .vgrid, .contact-slots { grid-template-columns: 1fr; }
+    .stat-num { font-size: 40px; }
+    .band-hint { float: none; display: block; margin-top: 6px; }
+    .contact-box { padding: 34px 24px; }
+    .view-inner { padding: 46px 0 64px; }
+    .home-contact .hc-more { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 </style>
-<script>document.documentElement.className += " js";</script>
 </head>
 <body id="top">
 
-<div class="notice">这一版已按简历 PDF 收录基本信息、教育背景、实习经历、校园经历和专业技能，并新增了自我介绍；自我评价还在整理，内容持续更新。</div>
-
 <nav class="nav">
   <div class="nav-inner">
-    <div class="brand-mark"><span class="brand-dot"></span> 唐丽君 · 作品集</div>
-    <div class="nav-links">
-      <a href="#contact">联系</a>
-      <a href="#about">关于我</a>
-      <a href="#resume">简历</a>
-      <a href="#works">自主作品</a>
-      <a href="#videos">AIGC 视频</a>
+    <a class="brand-mark" href="#/" data-view="home"><span class="brand-dot"></span> 唐丽君 · 作品集</a>
+    <div class="nav-links" id="navlinks">
+      <a href="#/" data-view="home">首页</a>
+      <a href="#/about" data-view="about">关于与简历</a>
+      <a href="#/works" data-view="works">自主作品</a>
+      <a href="#/videos" data-view="videos">AIGC 视频</a>
+      <a href="#/contact" data-view="contact">联系</a>
     </div>
   </div>
 </nav>
 
-<header class="wrap hero">
-  <div>
-    <span class="eyebrow"><span class="brand-dot"></span> 山东大学 · 韩英双语</span>
-    <h1><span class="accent">唐丽君</span></h1>
-    <p class="hero-lead">山东大学外国语学院韩英双语专业在读，曾赴韩国高丽大学交换，现于腾讯 IEG 互动娱乐事业群担任韩国游戏运营实习生。本站收录我的简历、自主搭建的作品与 AIGC 视频作品。</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#works">查看作品 <span aria-hidden="true">↓</span></a>
-      <a class="btn btn-ghost" href="#contact">联系方式</a>
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="blob blob-a"></div>
-    <div class="blob blob-b"></div>
-    <div class="art-card">
-      <div class="art-label">本站导航</div>
-      <div class="art-title">本站收录三类内容</div>
-      <p class="art-desc">点击下方标签，可直接跳转至对应板块。</p>
-      <div class="art-chips">
-        <a class="art-chip" href="#resume">简历</a>
-        <a class="art-chip" href="#works">自主作品</a>
-        <a class="art-chip" href="#videos">AIGC 视频</a>
-      </div>
-    </div>
-  </div>
-</header>
+<main id="app">
 
-<main>
-  <section id="contact" class="wrap reveal">
-    <div class="contact-box">
-      <h2>想聊聊？</h2>
-      <p>欢迎交流韩国游戏发行、AI 工具搭建或任何合作想法，可以通过下面几种方式找到我。</p>
-      <div class="contact-slots">
-        <span class="contact-slot"><strong>电话</strong>19707099982</span>
-        <span class="contact-slot"><strong>微信</strong>19707099982（同手机号）</span>
-        <span class="contact-slot"><strong>邮箱</strong>lijuntang27@163.com</span>
-        <span class="contact-slot"><strong>邮箱</strong>2965592451@qq.com</span>
+  <!-- ============ 首页 ============ -->
+  <section class="view home active" data-view="home">
+    <div class="wrap">
+      <header class="home-hero">
+        <div>
+          <span class="eyebrow"><span class="brand-dot"></span> 韩国游戏发行 · AI 工具</span>
+          <h1 class="home-name"><span class="accent">唐丽君</span></h1>
+          <p class="home-role">把韩国市场洞察，做成可验证、可复用的系统。</p>
+          <p class="home-lead">山东大学外国语学院韩英双语专业在读，曾赴韩国高丽大学交换，现于腾讯 IEG 互动娱乐事业群担任韩国游戏运营实习生，负责创作者建联、榜单监测与 AIGC 宣发内容，并把重复工作做成两套组内每周使用的 AI 工具。</p>
+          <div class="id-tags">
+            <span class="id-tag">山东大学 · 韩英双语</span>
+            <span class="id-tag">高丽大学 交换</span>
+            <span class="id-tag">腾讯 IEG · 韩国游戏运营</span>
+            <span class="id-tag">TOPIK 6</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#/works">查看作品 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#/about">关于与简历</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob blob-a"></div>
+          <div class="blob blob-b"></div>
+          <div class="art-card">
+            <div class="art-pinyin">Tang Lijun</div>
+            <div class="art-title">游戏发行 × AI 产品</div>
+            <p class="art-desc">从数据到结论，从工具到方法，让发行工作可沉淀、可复用。</p>
+            <div class="art-chips">
+              <span class="art-chip">榜单监测</span>
+              <span class="art-chip">KOC 建联</span>
+              <span class="art-chip">AIGC 内容</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="stat-band">
+        <p class="band-label">Selected impact · 能力亮点<span class="band-hint">数字均来自简历，点击看对应内容</span></p>
+        <div class="stat-row">
+          <a class="stat" href="#/about">
+            <span class="stat-num">6<span class="unit"> 款</span></span>
+            <p class="stat-label">负责 NIKKE 等 6 款游戏的 KOC 筛选与韩语建联 <span class="stat-arrow">↗</span></p>
+          </a>
+          <a class="stat" href="#/works">
+            <span class="stat-num">80<span class="unit"> %</span></span>
+            <p class="stat-label">榜单异动归因，让组内结论可验证比例由 30% 提升至此 <span class="stat-arrow">↗</span></p>
+          </a>
+          <a class="stat" href="#/works">
+            <span class="stat-num">2<span class="unit"> 套</span></span>
+            <p class="stat-label">自研 AI 工具，部署为网站并在组内每周使用 <span class="stat-arrow">↗</span></p>
+          </a>
+          <a class="stat" href="#/videos">
+            <span class="stat-num">10<span class="unit"> 支</span></span>
+            <p class="stat-label">为海外宣发生成的 AIGC 短视频作品 <span class="stat-arrow">↗</span></p>
+          </a>
+        </div>
+      </div>
+
+      <div class="preview-band">
+        <p class="band-label">Featured work · 作品速览</p>
+        <div class="preview-grid">
+          <a class="preview-card" href="#/works">
+            <div class="preview-media"><img src="images/work_monitor.png" alt="韩国游戏榜单监测网站首页截图"></div>
+            <div class="preview-body">
+              <div class="preview-kicker">自主作品 01</div>
+              <p class="preview-title">韩国游戏榜单监测网站</p>
+              <p class="preview-sub">四榜每日监测 · 异动可溯源</p>
+            </div>
+          </a>
+          <a class="preview-card" href="#/works">
+            <div class="preview-media"><img src="images/work_koc.png" alt="YouTube Data API 挖掘 KOC 工具首页截图"></div>
+            <div class="preview-body">
+              <div class="preview-kicker">自主作品 02</div>
+              <p class="preview-title">YouTube KOC 挖掘工具</p>
+              <p class="preview-sub">批量挖掘 · 多维评分</p>
+            </div>
+          </a>
+          <a class="preview-card" href="#/videos">
+            <div class="preview-media cover-video"><span class="pv-play"></span></div>
+            <div class="preview-body">
+              <div class="preview-kicker">AIGC 视频</div>
+              <p class="preview-title">10 支海外宣发短片</p>
+              <p class="preview-sub">剧情换脸 · 舞蹈卡点 · 玩梗</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-contact">
+        <span class="hc-item"><strong>电话</strong>19707099982</span>
+        <span class="hc-sep">·</span>
+        <span class="hc-item"><strong>微信</strong>19707099982（同手机号）</span>
+        <span class="hc-sep">·</span>
+        <span class="hc-item"><strong>邮箱</strong>lijuntang27@163.com</span>
+        <a class="hc-more" href="#/contact">更多联系方式 ↗</a>
       </div>
     </div>
   </section>
-  <section id="about" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-index">01 / About</div>
-      <h2>关于我</h2>
-      <p class="sec-desc">左边是自我介绍，右边三张小卡是从简历里确定的客观事实和我的兴趣方向。</p>
-    </div>
-    <div class="about-grid">
+
+  <!-- ============ 关于与简历 ============ -->
+  <section class="view" data-view="about">
+    <div class="wrap view-inner">
+      <a class="back-home" href="#/">← 返回首页</a>
+      <p class="view-kicker">01 / About &amp; Resume</p>
+      <h2 class="view-title">关于<span class="accent">我</span></h2>
+      <p class="view-lead">韩国游戏发行与 AI 产品方向，习惯先查事实和数据再下结论，喜欢把每件事沉淀成可复用的方法。</p>
+
       <div class="about-main">
-        <p style="margin-top:0;">我是唐丽君，山东大学外国语学院韩英双语专业本科在读，曾赴韩国高丽大学交换，目前在腾讯 IEG 互动娱乐事业群做韩国游戏运营实习生。</p>
-        <p>实习期间，我独立完成了 NIKKE 等多个游戏的 KOC 筛选与韩语建联，负责过韩国主流社群的活动宣传，并把每日榜单监测沉淀成每周的异动归因报告；我还用 AI coding 工具把榜单监测和创作者筛选做成了两个组内每周使用的自动化网站，让重复工作变成可复用的系统。</p>
-        <p style="margin-bottom:0;">做事上，我习惯先查事实和数据再下结论，细致较真，能在多条任务线并行时保持按时交付；性格自驱开朗，喜欢从每件事里沉淀出可以复用的方法。接下来我想长期深耕游戏行业，往海外市场运营和 AI 产品方向走，成为既懂市场、又懂 AI 的游戏发行人。</p>
+        <p>我是唐丽君，山东大学外国语学院韩英双语专业本科在读，曾赴韩国高丽大学交换，目前在腾讯 IEG 互动娱乐事业群做韩国游戏运营实习生。</p>
+        <p>实习期间，我独立完成了 NIKKE 等多个游戏的 KOC 筛选与韩语建联，负责过韩国主流社群的活动宣传，并把每日榜单监测沉淀成每周的异动归因报告；我还用 AI 编程工具把榜单监测和创作者筛选做成了两个组内每周使用的自动化网站，让重复工作变成可复用的系统。</p>
+        <p>做事上，我习惯先查事实和数据再下结论，细致较真，能在多条任务线并行时保持按时交付；性格自驱开朗，喜欢从每件事里沉淀出可以复用的方法。接下来我想长期深耕游戏行业，往海外市场运营和 AI 产品方向走，成为既懂市场、又懂 AI 的游戏发行人。</p>
       </div>
+
       <div class="about-cards">
         <div class="mini-card">
           <div class="mini-label">基本情况</div>
-          <p class="mini-text">22 岁，来自重庆市。山东大学外国语学院韩英双语专业本科在读，2023 年入学，预计 2027 年毕业。</p>
+          <p class="mini-text">22 岁，来自重庆市。山东大学外国语学院韩英双语专业本科在读，2023 年入学，预计 2027 年毕业，GPA 3.8/4.0。</p>
         </div>
         <div class="mini-card">
           <div class="mini-label">在做什么</div>
@@ -473,221 +582,204 @@
           <p class="mini-text">游戏运营与 AI 产品。韩国市场让我确信发行的核心是把本地洞察变成可验证的决策，而 AI 工具能把这件事的效率成倍放大。我想在海外游戏运营和 AI 产品这两个方向上继续深入，用 AI 做出更聪明的发行工具和更懂玩家的运营策略。</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="resume" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-index">02 / Resume</div>
-      <h2>简历</h2>
-      <p class="sec-desc">教育背景、实习经历、校园经历和技能都按你给的那份简历 PDF 原文收录，没有做外部检索，也没有推断和改写。</p>
-    </div>
-    <div class="resume-list">
-      <div class="resume-row">
-        <div class="resume-key"><span class="num">1</span> 教育背景</div>
-        <div>
-          <p class="resume-title">山东大学（985 本科）· 韩英双语</p>
-          <p class="resume-sub">2023.9 — 2027.6 · GPA 3.8/4.0</p>
-          <p class="fact">2025 年 8 月到 2026 年 1 月赴韩国高丽大学交换，在全韩语和英语授课环境里修了跨文化传播、韩国社会与文化、商务韩语等课程，获评优秀交换学生。</p>
-          <p class="fact">在校拿过外国语学院优苗计划优秀学生骨干、优秀志愿者、外语话中华国际传播实践专项活动二等奖，以及全国大学生英语竞赛二等奖。</p>
+      <p class="sub-head">简历 · 教育 / 实习 / 校园 / 技能</p>
+      <div class="resume-list">
+        <div class="resume-row">
+          <div class="resume-key"><span class="num">1</span> 教育背景</div>
+          <div>
+            <p class="resume-title">山东大学（985 本科）· 韩英双语</p>
+            <p class="resume-sub">2023.9 — 2027.6 · GPA 3.8/4.0</p>
+            <p class="fact">2025 年 8 月到 2026 年 1 月赴韩国高丽大学交换，在全韩语和英语授课环境里修了跨文化传播、韩国社会与文化、商务韩语等课程，获评优秀交换学生。</p>
+            <p class="fact">在校拿过外国语学院优苗计划优秀学生骨干、优秀志愿者、外语话中华国际传播实践专项活动二等奖，以及全国大学生英语竞赛二等奖。</p>
+          </div>
         </div>
-      </div>
-      <div class="resume-row">
-        <div class="resume-key"><span class="num">2</span> 实习经历</div>
-        <div>
-          <p class="resume-title">腾讯科技有限公司 · IEG 互动娱乐事业群 Regional Publishing</p>
-          <p class="resume-sub">韩国游戏运营 · 2026.7 至今</p>
-          <p class="fact"><strong>创作者挖掘与建联</strong>：完成 NIKKE、Gangstar Mirage City、Dune 等 6 个游戏的 KOC/KOL 筛选存档和建联合作，按照品类和垂类确定粉丝量、内容垂直度、更新频率、商务联系方式可触达性四项筛选标准，在 YouTube 和 Naver Blog 检索，将每个游戏合适的 KOC 整理为 large、medium、small 三档分层名单；随后用韩语撰写建联邮件，形成组内固定使用的模板，并每月复盘从筛选到合作各环节的数据，据此调整下一轮的挖掘方向。</p>
-          <p class="fact"><strong>线下活动的社群宣传</strong>：先调研 Naver Cafe、DCInside、Ruliweb 等韩国主流社群的板块结构和发帖规则，整理成各平台的使用笔记；再针对 Honor of Kings 的某期线下活动，区分官方社群与本地大学生社群两类对象，分别撰写韩语文案并筛选合适社群完成发布，跟踪帖文曝光与用户参与情况。</p>
-          <p class="fact"><strong>游戏榜单数据监测</strong>：每日监测 Sensor Tower 韩国区域游戏榜单，记录游戏排名变化和分析变化背后的市场原因，每周输出榜单及用户行为异动归因报告，帮助组内结论可验证比例从 30% 提升到 80% 以上，后续搭建形成自动监测 AI 网站。</p>
-          <p class="fact"><strong>与研发协作完成市场部 AI 智能看板搭建</strong>：根据市场部内部历史工作数据输出 AI 工作看板搭建需求文档，与研发协作搭建包含新闻、政策、创作者、社区舆情、榜单检测、日报与月报 6 大板块的韩区游戏市场智能看板，与开发组对接并跟进多个版本的迭代，反馈详细优化报告，最终搭建的智能看板上线供市场部长线使用，让市场部同事每天能够第一时间了解韩区热点新闻、游戏舆情、创作者更新等重要信息。</p>
-          <p class="fact"><strong>专项调研与设计需求对接</strong>：先后完成多项调研，包括二次元游戏韩区便利店联动活动调研、韩国 korail 铁路合作调研、韩国 AI 素材使用标识法律要求调研等，涉及多个领域，熟悉调研原则，重视目的导向，做到结论先行、以上统下，形成可复用的调研方法论，调研报告均被业务侧采纳并进入决策讨论；此外，将活动海报和弹窗图的设计需求按素材提供、设计拆解、必要需求三部分整理成对接文档，与供应商对接落地。</p>
-          <p class="fact"><strong>AI 工具自研</strong>：自主开发两套 AI coding 工具，一套自动抓取榜单与用户行为数据并用 AI 归因异动，另一套基于 YouTube Data API 按多维评分自动筛选创作者；两套工具均部署为实时更新的网站，在组内每周使用，代码托管于 GitHub。</p>
-          <p class="fact"><strong>市场营销部团队 AI 工作库搭建</strong>：利用 WorkBuddy、ChatGPT、Google Drive 三个工具同步市场部工作文件，接入 AI 工作流，做到信息同步和历史文件检索，减少在大量文件中筛选寻找的时间，统一团队输出基本标准并整理市场营销 SOP 文件。</p>
-          <p class="resume-title" style="margin-top:18px;">中全通技术有限公司</p>
-          <p class="resume-sub">产品运营助理（实习）· 2025.6 — 2025.8</p>
-          <p class="fact"><strong>用户需求挖掘</strong>：通过用户反馈和后台数据分析，识别用户使用痛点，输出 3 条产品优化建议并推动部分落地。</p>
-          <p class="fact"><strong>数据驱动决策</strong>：运用 Excel 完成用户行为数据清洗与效果分析，监控 DAU、留存等核心指标，周期性输出报告，为产品迭代提供数据支持。</p>
-          <p class="fact"><strong>AI 工具应用</strong>：熟练使用 ChatGPT 等大模型辅助用户调研问卷生成、文案撰写及需求文档整理，提升工作效率。</p>
-          <p class="fact"><strong>跨团队协作</strong>：与设计、技术团队沟通协调，推进活动落地及功能优化，确保项目按期交付。</p>
+        <div class="resume-row">
+          <div class="resume-key"><span class="num">2</span> 实习经历</div>
+          <div>
+            <p class="resume-title">腾讯科技有限公司 · IEG 互动娱乐事业群 Regional Publishing</p>
+            <p class="resume-sub">韩国游戏运营 · 2026.7 至今</p>
+            <p class="fact"><strong>创作者挖掘与建联</strong>：完成 NIKKE、Gangstar Mirage City、Dune 等 6 个游戏的 KOC/KOL 筛选存档和建联合作，按照品类和垂类确定粉丝量、内容垂直度、更新频率、商务联系方式可触达性四项筛选标准，在 YouTube 和 Naver Blog 检索，将每个游戏合适的 KOC 整理为 large、medium、small 三档分层名单；随后用韩语撰写建联邮件，形成组内固定使用的模板，并每月复盘从筛选到合作各环节的数据，据此调整下一轮的挖掘方向。</p>
+            <p class="fact"><strong>线下活动的社群宣传</strong>：先调研 Naver Cafe、DCInside、Ruliweb 等韩国主流社群的板块结构和发帖规则，整理成各平台的使用笔记；再针对 Honor of Kings 的某期线下活动，区分官方社群与本地大学生社群两类对象，分别撰写韩语文案并筛选合适社群完成发布，跟踪帖文曝光与用户参与情况。</p>
+            <p class="fact"><strong>游戏榜单数据监测</strong>：每日监测 Sensor Tower 韩国区域游戏榜单，记录游戏排名变化和分析变化背后的市场原因，每周输出榜单及用户行为异动归因报告，帮助组内结论可验证比例从 30% 提升到 80% 以上，后续搭建形成自动监测 AI 网站。</p>
+            <p class="fact"><strong>与研发协作完成市场部 AI 智能看板搭建</strong>：根据市场部内部历史工作数据输出 AI 工作看板搭建需求文档，与研发协作搭建包含新闻、政策、创作者、社区舆情、榜单检测、日报与月报 6 大板块的韩区游戏市场智能看板，与开发组对接并跟进多个版本的迭代，反馈详细优化报告，最终搭建的智能看板上线供市场部长线使用，让市场部同事每天能够第一时间了解韩区热点新闻、游戏舆情、创作者更新等重要信息。</p>
+            <p class="fact"><strong>专项调研与设计需求对接</strong>：先后完成多项调研，包括二次元游戏韩区便利店联动活动调研、韩国 korail 铁路合作调研、韩国 AI 素材使用标识法律要求调研等，涉及多个领域，熟悉调研原则，重视目的导向，做到结论先行、以上统下，形成可复用的调研方法论，调研报告均被业务侧采纳并进入决策讨论；此外，将活动海报和弹窗图的设计需求按素材提供、设计拆解、必要需求三部分整理成对接文档，与供应商对接落地。</p>
+            <p class="fact"><strong>AI 工具自研</strong>：自主开发两套 AI coding 工具，一套自动抓取榜单与用户行为数据并用 AI 归因异动，另一套基于 YouTube Data API 按多维评分自动筛选创作者；两套工具均部署为实时更新的网站，在组内每周使用，代码托管于 GitHub。</p>
+            <p class="fact"><strong>市场营销部团队 AI 工作库搭建</strong>：利用 WorkBuddy、ChatGPT、Google Drive 三个工具同步市场部工作文件，接入 AI 工作流，做到信息同步和历史文件检索，减少在大量文件中筛选寻找的时间，统一团队输出基本标准并整理市场营销 SOP 文件。</p>
+            <p class="resume-title" style="margin-top:18px;">中全通技术有限公司</p>
+            <p class="resume-sub">产品运营助理（实习）· 2025.6 — 2025.8</p>
+            <p class="fact"><strong>用户需求挖掘</strong>：通过用户反馈和后台数据分析，识别用户使用痛点，输出 3 条产品优化建议并推动部分落地。</p>
+            <p class="fact"><strong>数据驱动决策</strong>：运用 Excel 完成用户行为数据清洗与效果分析，监控 DAU、留存等核心指标，周期性输出报告，为产品迭代提供数据支持。</p>
+            <p class="fact"><strong>AI 工具应用</strong>：熟练使用 ChatGPT 等大模型辅助用户调研问卷生成、文案撰写及需求文档整理，提升工作效率。</p>
+            <p class="fact"><strong>跨团队协作</strong>：与设计、技术团队沟通协调，推进活动落地及功能优化，确保项目按期交付。</p>
+          </div>
         </div>
-      </div>
-      <div class="resume-row">
-        <div class="resume-key"><span class="num">3</span> 校园经历</div>
-        <div>
-          <p class="resume-title">山东大学外国语学院学生会</p>
-          <p class="resume-sub">宣传部部长 · 2023.9 — 2025.6</p>
-          <p class="fact"><strong>内容运营</strong>：独立撰写及审核活动推文、海报文案，统一学院对外宣传语言风格。</p>
-          <p class="fact"><strong>视觉设计</strong>：使用 Canva、PS 等工具完成活动海报、画报及配图设计，累计产出 500+ 张宣传物料。</p>
-          <p class="fact"><strong>团队协作</strong>：带领 5 人团队完成从选题策划到发布的全流程，保持 0 延期记录。</p>
-          <p class="resume-title" style="margin-top:18px;">山东大学街舞社</p>
-          <p class="resume-sub">团长 · 2023.9 — 2025.6</p>
-          <p class="fact"><strong>商务拓展与资源整合</strong>：为中国银行专项活动争取到赞助支持；对接抖音集团官方资源，成功落地「随机舞蹈」「外文节」等校园热门 IP 活动。</p>
-          <p class="fact"><strong>千人级活动统筹</strong>：统筹策划并落地数十场校级、院级大型晚会及品牌活动，累计覆盖人次超 1 万，具备突出的活动策划与传播能力。</p>
+        <div class="resume-row">
+          <div class="resume-key"><span class="num">3</span> 校园经历</div>
+          <div>
+            <p class="resume-title">山东大学外国语学院学生会</p>
+            <p class="resume-sub">宣传部部长 · 2023.9 — 2025.6</p>
+            <p class="fact"><strong>内容运营</strong>：独立撰写及审核活动推文、海报文案，统一学院对外宣传语言风格。</p>
+            <p class="fact"><strong>视觉设计</strong>：使用 Canva、PS 等工具完成活动海报、画报及配图设计，累计产出 500+ 张宣传物料。</p>
+            <p class="fact"><strong>团队协作</strong>：带领 5 人团队完成从选题策划到发布的全流程，保持 0 延期记录。</p>
+            <p class="resume-title" style="margin-top:18px;">山东大学街舞社</p>
+            <p class="resume-sub">团长 · 2023.9 — 2025.6</p>
+            <p class="fact"><strong>商务拓展与资源整合</strong>：为中国银行专项活动争取到赞助支持；对接抖音集团官方资源，成功落地「随机舞蹈」「外文节」等校园热门 IP 活动。</p>
+            <p class="fact"><strong>千人级活动统筹</strong>：统筹策划并落地数十场校级、院级大型晚会及品牌活动，累计覆盖人次超 1 万，具备突出的活动策划与传播能力。</p>
+          </div>
         </div>
-      </div>
-      <div class="resume-row">
-        <div class="resume-key"><span class="num">4</span> 技能与语言</div>
-        <div>
-          <p class="fact">语言方面，韩语 TOPIK 6 级，可做商务沟通、书面翻译和游戏内容本地化；英语 CET-6，能读专业资料、写英文文案；普通话二级甲等。</p>
-          <p class="fact">内容运营方面，做过 KOL/KOC 筛选与建联、韩国 Google Play 与 App Store 榜单监测、市场调研与竞品分析，也熟悉品牌联动策划、内容本地化，以及 Naver Cafe、DCInside、Ruliweb 这些韩国社群的运营。</p>
-          <p class="fact">数据分析方面，用 Excel 和 SQL 基础查询处理数据，看得懂 DAU、留存率、LTV 这些运营指标，Python 还在学。</p>
-          <p class="fact">AI 工具方面，常用 ChatGPT 和 Claude 做调研、文案和数据分析，用 Midjourney 做过 AIGC，也自己搭过 AI 协同调研的 SOP。</p>
-          <p class="fact">内容创作方面，会用 Canva、Photoshop、Procreate 做视觉设计，用秀米和 135 排公众号，用剪映和 Premiere Pro 剪短视频。另外有高中英语教师资格证和全国计算机二级证书。</p>
+        <div class="resume-row">
+          <div class="resume-key"><span class="num">4</span> 技能与语言</div>
+          <div>
+            <p class="fact">语言方面，韩语 TOPIK 6 级，可做商务沟通、书面翻译和游戏内容本地化；英语 CET-6，能读专业资料、写英文文案；普通话二级甲等。</p>
+            <p class="fact">内容运营方面，做过 KOL/KOC 筛选与建联、韩国 Google Play 与 App Store 榜单监测、市场调研与竞品分析，也熟悉品牌联动策划、内容本地化，以及 Naver Cafe、DCInside、Ruliweb 这些韩国社群的运营。</p>
+            <p class="fact">数据分析方面，用 Excel 和 SQL 基础查询处理数据，看得懂 DAU、留存率、LTV 这些运营指标，Python 还在学。</p>
+            <p class="fact">AI 工具方面，常用 ChatGPT 和 Claude 做调研、文案和数据分析，用 Midjourney 做过 AIGC，也自己搭过 AI 协同调研的 SOP。</p>
+            <p class="fact">内容创作方面，会用 Canva、Photoshop、Procreate 做视觉设计，用秀米和 135 排公众号，用剪映和 Premiere Pro 剪短视频。另外有高中英语教师资格证和全国计算机二级证书。</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="works" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-index">03 / Works</div>
-      <h2>自主搭建的作品</h2>
-      <p class="sec-desc">这里放了我搭的两个网站：一个每日监测韩国游戏榜单，一个挖掘 YouTube 创作者，都部署在 GitHub Pages 上。两件作品的搭建方式相同，都由我定需求和规则、大模型完成代码实现，体现的是我做 AI 产品的思路。卡片下方的工作说明照录简历原文。</p>
-    </div>
-    <div class="card-grid">
+  <!-- ============ 自主作品 ============ -->
+  <section class="view" data-view="works">
+    <div class="wrap view-inner">
+      <a class="back-home" href="#/">← 返回首页</a>
+      <p class="view-kicker">02 / Selected Works</p>
+      <h2 class="view-title">自主<span class="accent">作品</span></h2>
+      <p class="view-lead">两个都由我定需求和规则、大模型完成代码实现、我逐条核对数据后迭代上线的网站，部署在 GitHub Pages 上，在组内每周使用。</p>
+
       <article class="work-card">
         <a class="work-thumb" href="https://angiunangiun7777777-cmyk.github.io/kr-GP-free-top5-monitor-site/" target="_blank" rel="noopener" aria-label="访问韩国游戏榜单监测网站">
           <img src="images/work_monitor.png" alt="韩国游戏榜单监测网站首页截图">
         </a>
         <div class="work-body">
           <h3>韩国游戏榜单监测网站</h3>
-          <p class="work-intro">这个网站放着韩国 Google Play 和 App Store 四个榜单的每日监测，能看排名趋势和重大异动，每条变化都附上来源链接，可以逐条溯源核对。搭建用的是 Claude 大模型：我先定好监测哪些榜单、要输出什么结论，再让大模型写数据抓取和看板页面，我逐条核对数据正确性后迭代上线。代码托管在 GitHub，网站部署在 GitHub Pages 上。</p>
-          <p>游戏榜单数据监测：每日检测sensor tower韩国区域游戏榜单，记录游戏排名变化和分析变化背后的市场原因，每周输出榜单及用户行为异动归因报告，帮助组内结论可验证比例从 30% 提升到 80% 以上，后续搭建形成自动监测AI网站</p>
+          <p class="work-intro">网站放着韩国 Google Play 和 App Store 四个榜单的每日监测，能看排名趋势和重大异动，每条变化都附上来源链接，可以逐条溯源核对。搭建用的是 Claude 大模型：我先定好监测哪些榜单、要输出什么结论，再让大模型写数据抓取和看板页面，我逐条核对数据正确性后迭代上线。代码托管在 GitHub，网站部署在 GitHub Pages 上。</p>
+          <p class="work-why">这套设计解决的是榜单归因说不清的问题。只报排名变化没有说服力，所以每条异动都带上来源链接，让结论能被逐条点开核对，而不是停留在口头解释。</p>
           <div class="tag-row"><span class="tag">GitHub Pages 运营</span><span class="tag">Claude AI 编程搭建</span><span class="tag">数据每日更新</span></div>
-          <div class="work-link-row"><a class="work-link" href="https://angiunangiun7777777-cmyk.github.io/kr-GP-free-top5-monitor-site/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a></div>
+          <a class="work-link" href="https://angiunangiun7777777-cmyk.github.io/kr-GP-free-top5-monitor-site/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
+
       <article class="work-card">
         <a class="work-thumb" href="https://angiunangiun7777777-cmyk.github.io/koc-toolkit/" target="_blank" rel="noopener" aria-label="访问 YouTube Data API 挖掘 KOC 工具">
           <img src="images/work_koc.png" alt="YouTube Data API 挖掘 KOC 工具首页截图">
         </a>
         <div class="work-body">
           <h3>YouTube Data API 挖掘 KOC 工具</h3>
-          <p class="work-intro">这个网站放着 YouTube 创作者挖掘的两个功能：按地区和关键词批量搜索频道，按订阅量、播放量等维度打分排序，也能对单个频道做数据体检；API 密钥只存在本地浏览器里。搭建上同样是大模型 AI 编程：我先把筛选标准和评分规则写成明确的文档，再让大模型实现 API 调用和网页界面，最后按实际筛选效果调整评分权重。网站部署在 GitHub Pages 上。</p>
-          <p>AI 工具自研：自主开发了两套AI coding工具：一套自动抓取榜单与用户行为数据并用 AI 归因异动，另一套基于 YouTube Data API 按多维评分自动筛选创作者。两套工具均部署为实时更新的网站，在组内每周使用，代码托管于 GitHub</p>
+          <p class="work-intro">网站放着 YouTube 创作者挖掘的两个功能：按地区和关键词批量搜索频道，按订阅量、播放量等维度打分排序，也能对单个频道做数据体检；API 密钥只存在本地浏览器里。搭建上同样是大模型 AI 编程：我先把筛选标准和评分规则写成明确的文档，再让大模型实现 API 调用和网页界面，最后按实际筛选效果调整评分权重。网站部署在 GitHub Pages 上。</p>
+          <p class="work-why">这套设计解决的是创作者筛选凭感觉的问题。先把粉丝量、内容垂直度、更新频率、可触达性写成明确的评分规则，工具才能稳定复现同一套标准，换人用也换得准。</p>
           <div class="tag-row"><span class="tag">GitHub Pages 运营</span><span class="tag">Claude AI 编程搭建</span><span class="tag">密钥本地保存</span></div>
-          <div class="work-link-row"><a class="work-link" href="https://angiunangiun7777777-cmyk.github.io/koc-toolkit/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a></div>
+          <a class="work-link" href="https://angiunangiun7777777-cmyk.github.io/koc-toolkit/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="videos" class="wrap reveal">
-    <div class="sec-head">
-      <div class="sec-index">04 / AIGC Video</div>
-      <h2>AIGC 视频作品</h2>
-      <p class="sec-desc">从剧情换脸、BAD 系列舞蹈到其他卡点和轻量玩梗，这批短视频按内容分成四组，全部能在页面里直接点开播放，电脑上和手机上都能看。</p>
-    </div>
+  <!-- ============ AIGC 视频 ============ -->
+  <section class="view" data-view="videos">
+    <div class="wrap view-inner">
+      <a class="back-home" href="#/">← 返回首页</a>
+      <p class="view-kicker">03 / AIGC Video</p>
+      <h2 class="view-title">AIGC <span class="accent">视频</span></h2>
+      <p class="view-lead">在腾讯实习期间为 Gangstar Mirage City 海外宣发制作的 10 支 AIGC 短片，点开任意一条即可完整播放。</p>
 
-    <div class="video-intro">
-      <h3>关于这组作品</h3>
-      <p>这些视频是我在腾讯实习期间为 Gangstar Mirage City 海外宣发制作的 AIGC 内容，有剧情短片、舞蹈卡点和玩梗片段几种形态。制作上我在这个项目里沉淀出一套五步流水线：先用 Gemini 加自制的剧本 Skill 生成剧本，再用分镜 Skill 把剧本拆成带景别和运镜的镜头脚本，然后用 Lovart 和 LibTV 生成角色、场景的参考图，保证不同镜头里人物形象一致，接着把参考图和提示词交给 LibTV 的视频模型逐镜头生成，最后在剪映里组接、配乐、加字幕导出成片。</p>
-      <p style="margin-top:10px;">这套流程里我更看重的是把踩过的坑沉淀成可复用的规则：我把三个关键环节分别做成了剧本、分镜、提示词三个 Skill，拿到任何大模型上都能直接复用；提示词总结了固定的写法，比如群像动作要写清楚谁先谁后、少用「不要怎样」的负面说法、数量直接写明、每个镜头只安排一两个主要动作；自己手动调整过的结果会返哺给对应的 Skill，让下一轮生成直接变好。</p>
-    </div>
+      <div class="method">
+        <p>我把制作沉淀成一条五步流水线：用 Gemini 加自制剧本 Skill 生成剧本，用分镜 Skill 拆出带景别和运镜的镜头脚本，用 Lovart 和 LibTV 生成角色与场景参考图保证跨镜头一致，交给 LibTV 视频模型逐镜头生成，最后在剪映里组接、配乐、加字幕。三个关键环节都做成了可复用的 Skill，任何大模型都能直接上手；踩过的坑写成提示词规则，人工调整过的结果再返哺给 Skill 迭代。</p>
+        <div class="method-chips">
+          <span class="method-chip">Gemini</span>
+          <span class="method-chip">剧本 / 分镜 / 提示词 Skill</span>
+          <span class="method-chip">Lovart</span>
+          <span class="method-chip">LibTV</span>
+          <span class="method-chip">剪映</span>
+          <span class="method-chip">跨模型复用</span>
+          <span class="method-chip">提示词踩坑规则表</span>
+        </div>
+      </div>
 
-    <div class="vgroup">
-      <div class="vgroup-head">
-        <p class="gname">剧情与换脸短片 <span class="gcount">2 条</span></p>
-        <p class="gdesc">把影视片段里的角色换成游戏形象的叙事向短片，两条都是相对完整的剧情段落，放在最前面。</p>
-      </div>
-      <div class="vgrid">
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="GSTM之首尔风云" data-src="videos/gstm_seoul.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">GSTM之首尔风云</p>
+      <div class="vgroup">
+        <div class="vgroup-head"><p class="gname">剧情与换脸短片</p><span class="gcount">2 条</span></div>
+        <div class="vgrid">
+          <div class="vcard">
+            <button class="vcover" data-src="videos/gstm_seoul.mp4" aria-label="播放 GSTM之首尔风云，时长 0:10" style="background-image:url('images/covers/gstm_seoul.jpg')"><span class="vcover-dur">0:10</span><span class="play"></span><span class="vcover-title">GSTM之首尔风云</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">GSTM之首尔风云</p></div>
           </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="AI换脸犯罪都市01" data-src="videos/gstm_faceswap.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">AI换脸犯罪都市01</p>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/gstm_faceswap.mp4" aria-label="播放 AI换脸犯罪都市01，时长 0:48" style="background-image:url('images/covers/gstm_faceswap.jpg')"><span class="vcover-dur">0:48</span><span class="play"></span><span class="vcover-title">AI换脸犯罪都市01</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">AI换脸犯罪都市01</p></div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="vgroup">
-      <div class="vgroup-head">
-        <p class="gname">BAD 舞蹈系列 <span class="gcount">4 条</span></p>
-        <p class="gdesc">同一支 BAD 舞蹈留下的四个不同版本，是这批里唯一做了多版对照的一组，单独放一起方便看差别。</p>
-      </div>
-      <div class="vgrid">
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="BAD-Cloud版" data-src="videos/dance_bad_cloud.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">BAD-Cloud版</p>
+      <div class="vgroup">
+        <div class="vgroup-head"><p class="gname">BAD 舞蹈系列</p><span class="gcount">4 条</span></div>
+        <div class="vgrid">
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_bad_cloud.mp4" aria-label="播放 BAD-Cloud版，时长 0:29" style="background-image:url('images/covers/dance_bad_cloud.jpg')"><span class="vcover-dur">0:29</span><span class="play"></span><span class="vcover-title">BAD-Cloud版</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">BAD-Cloud版</p></div>
           </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="BAD-兔男" data-src="videos/dance_bad_bunnyman.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">BAD-兔男</p>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_bad_bunnyman.mp4" aria-label="播放 BAD-兔男，时长 0:28" style="background-image:url('images/covers/dance_bad_bunnyman.jpg')"><span class="vcover-dur">0:28</span><span class="play"></span><span class="vcover-title">BAD-兔男</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">BAD-兔男</p></div>
           </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="BAD兔版" data-src="videos/dance_bad_bunny.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">BAD兔版</p>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_bad_bunny.mp4" aria-label="播放 BAD兔版，时长 0:27" style="background-image:url('images/covers/dance_bad_bunny.jpg')"><span class="vcover-dur">0:27</span><span class="play"></span><span class="vcover-title">BAD兔版</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">BAD兔版</p></div>
           </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="bad-兔宝版（成" data-src="videos/dance_bad_bunnybaby.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">bad-兔宝版（成</p>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_bad_bunnybaby.mp4" aria-label="播放 bad-兔宝版，时长 0:27" style="background-image:url('images/covers/dance_bad_bunnybaby.jpg')"><span class="vcover-dur">0:27</span><span class="play"></span><span class="vcover-title">bad-兔宝版</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">bad-兔宝版</p></div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="vgroup">
-      <div class="vgroup-head">
-        <p class="gname">其他舞蹈卡点 <span class="gcount">3 条</span></p>
-        <p class="gdesc">跟着热门音乐和平台挑战做的另外三支角色舞蹈与卡点，各自独立成片，接在 BAD 系列后面。</p>
+      <div class="vgroup">
+        <div class="vgroup-head"><p class="gname">其他舞蹈卡点</p><span class="gcount">3 条</span></div>
+        <div class="vgrid">
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_money_cat.mp4" aria-label="播放 Money-猫，时长 0:08" style="background-image:url('images/covers/dance_money_cat.jpg')"><span class="vcover-dur">0:08</span><span class="play"></span><span class="vcover-title">Money-猫</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">Money-猫</p></div>
+          </div>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_thatorthat.mp4" aria-label="播放 Thatorthat-GMC，时长 0:37" style="background-image:url('images/covers/dance_thatorthat.jpg')"><span class="vcover-dur">0:37</span><span class="play"></span><span class="vcover-title">Thatorthat-GMC</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">Thatorthat-GMC</p></div>
+          </div>
+          <div class="vcard">
+            <button class="vcover" data-src="videos/dance_whaislove_bobby.mp4" aria-label="播放 Whaislove-波比，时长 0:15" style="background-image:url('images/covers/dance_whaislove_bobby.jpg')"><span class="vcover-dur">0:15</span><span class="play"></span><span class="vcover-title">Whaislove-波比</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">Whaislove-波比</p></div>
+          </div>
+        </div>
       </div>
-      <div class="vgrid">
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="Money-猫" data-src="videos/dance_money_cat.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">Money-猫</p>
-          </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="Thatorthat-GMC" data-src="videos/dance_thatorthat.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">Thatorthat-GMC</p>
-          </div>
-        </div>
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="Whaislove-波比" data-src="videos/dance_whaislove_bobby.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">Whaislove-波比</p>
+
+      <div class="vgroup">
+        <div class="vgroup-head"><p class="gname">轻量玩梗</p><span class="gcount">1 条</span></div>
+        <div class="vgrid">
+          <div class="vcard">
+            <button class="vcover" data-src="videos/meme_cheeseball.mp4" aria-label="播放 芝士球-兔，时长 0:14" style="background-image:url('images/covers/meme_cheeseball.jpg')"><span class="vcover-dur">0:14</span><span class="play"></span><span class="vcover-title">芝士球-兔</span><span class="vcover-hint">点击播放</span></button>
+            <div class="vmeta"><p class="vtitle">芝士球-兔</p></div>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="vgroup">
-      <div class="vgroup-head">
-        <p class="gname">轻量玩梗 <span class="gcount">1 条</span></p>
-        <p class="gdesc">节奏短、适合随手转发的玩梗片段，单独放一组。</p>
-      </div>
-      <div class="vgrid">
-        <div class="vcard">
-          <video controls controlsList="nodownload" playsinline preload="metadata" aria-label="芝士球-兔" data-src="videos/meme_cheeseball.mp4">你的浏览器不支持内嵌播放，这条视频暂时无法显示。
-          </video>
-          <div class="vmeta">
-            <p class="vtitle">芝士球-兔</p>
-          </div>
+  <!-- ============ 联系 ============ -->
+  <section class="view" data-view="contact">
+    <div class="wrap view-inner">
+      <a class="back-home" href="#/">← 返回首页</a>
+      <p class="view-kicker">04 / Contact</p>
+      <h2 class="view-title">保持<span class="accent">联系</span></h2>
+      <p class="view-lead">欢迎交流韩国游戏发行、AI 工具搭建或任何合作想法。</p>
+      <div class="contact-box">
+        <h2>想聊聊？</h2>
+        <p>可以通过下面几种方式找到我，微信与电话是同一个号码。</p>
+        <div class="contact-slots">
+          <div class="contact-slot"><span class="cs-label">电话</span><strong>19707099982</strong></div>
+          <div class="contact-slot"><span class="cs-label">微信</span><strong>19707099982</strong>（同手机号）</div>
+          <div class="contact-slot"><span class="cs-label">邮箱 · 常用</span><strong>lijuntang27@163.com</strong></div>
+          <div class="contact-slot"><span class="cs-label">邮箱 · 备用</span><strong>2965592451@qq.com</strong></div>
         </div>
       </div>
     </div>
@@ -696,75 +788,75 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div style="margin-bottom:8px;"><a class="work-link" href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div>
-    唐丽君的作品集 · 持续更新中
+  <div class="wrap footer-inner">
+    <span>唐丽君 · 作品集</span>
+    <div class="foot-actions">
+      <a href="#/">返回首页</a>
+      <button type="button" class="foot-top" id="toTop">回到顶部 ↑</button>
+    </div>
   </div>
 </footer>
 
 <script>
-  if (window.IntersectionObserver) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  // ---------- 单文件 hash 视图切换 ----------
+  const VIEWS = ['home', 'about', 'works', 'videos', 'contact'];
+  const navAnchors = document.querySelectorAll('#navlinks a[data-view]');
+
+  function currentView() {
+    const raw = location.hash.replace(/^#\/?/, '').split(/[?/]/)[0];
+    return VIEWS.indexOf(raw) !== -1 ? raw : 'home';
   }
 
-  // 视频整段加载：先把文件完整取回，再交给播放器播放，
-  // 这样不依赖服务器支持断点续传（Range），每次打开都能完整播放。
-  const videos = document.querySelectorAll('video[data-src]');
-  const loadVideo = (v) => {
-    if (v.dataset.state) return;
-    v.dataset.state = 'loading';
-    fetch(v.dataset.src)
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.blob();
-      })
-      .then((blob) => {
-        v.src = URL.createObjectURL(blob);
-        v.dataset.state = 'ready';
-      })
-      .catch(() => {
-        // 取回失败时退回普通地址，交由浏览器原生方式加载。
-        v.dataset.state = 'error';
-        v.src = v.dataset.src;
+  function render() {
+    const v = currentView();
+    document.querySelectorAll('.view').forEach((el) => {
+      el.classList.toggle('active', el.dataset.view === v);
+    });
+    navAnchors.forEach((a) => {
+      const on = a.dataset.view === v;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    // 切换视图时暂停并释放已进入 videos 的视频，避免后台占用与重复下载
+    if (v !== 'videos') {
+      document.querySelectorAll('[data-view="videos"] video').forEach((vd) => {
+        try { vd.pause(); } catch (e) {}
       });
-  };
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    if (window.IntersectionObserver) {
-      const vio = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            loadVideo(entry.target);
-            vio.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '400px 0px' });
-      videos.forEach((v) => vio.observe(v));
-    } else {
-      videos.forEach(loadVideo);
     }
-  } else {
-    // 本地 file:// 打开时直接用相对路径，浏览器可以原生加载同目录视频。
-    videos.forEach((v) => { v.src = v.dataset.src; });
+    window.scrollTo(0, 0);
   }
 
-  const links = document.querySelectorAll('.nav-links a');
-  const sections = [...links].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY + 120;
-    let current = '';
-    sections.forEach((sec) => { if (sec.offsetTop <= y) current = '#' + sec.id; });
-    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === current));
-  }, { passive: true });
+  window.addEventListener('hashchange', render);
+  render();
+
+  // ---------- 视频：点开封面才加载，原生流式播放 ----------
+  // 站点已迁到 GitHub Pages，CDN 支持断点续传（Range 206），直接用原生 src 边下边播：
+  // 手机首播更快、更省流量；本地 file:// 双击打开同样走原生加载。
+  function activateVideo(cover) {
+    if (cover.dataset.busy) return;
+    cover.dataset.busy = '1';
+    const src = cover.dataset.src;
+    const title = cover.getAttribute('aria-label') || '';
+
+    const video = document.createElement('video');
+    video.controls = true;
+    video.setAttribute('controlsList', 'nodownload');
+    video.setAttribute('playsinline', '');
+    video.preload = 'auto';
+    if (title) video.setAttribute('aria-label', title);
+    video.src = src;
+    cover.replaceWith(video);
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  document.querySelectorAll('.vcover').forEach((cover) => {
+    cover.addEventListener('click', () => activateVideo(cover));
+  });
+
+  // ---------- 回到顶部（置于页脚） ----------
+  const toTop = document.getElementById('toTop');
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 
 </body>
